@@ -1,0 +1,114 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>英语词汇跟读课堂</title><style>
+:root{--word:44px;--ink:#10243e;--muted:#607087;--teal:#087f8c}*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:"Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);background:radial-gradient(circle at 10% 10%,#dff8ef,transparent 33%),radial-gradient(circle at 90% 5%,#dce9ff,transparent 30%),#f5fafc}.shell{width:min(1160px,calc(100% - 28px));margin:auto;padding:18px 0}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.title{font-size:clamp(20px,2.5vw,30px);font-weight:900}.sub,.note,.hint{color:var(--muted);font-size:12px}.count{background:#fff;padding:9px 14px;border-radius:99px;font-weight:800}.progress{height:8px;margin:14px 0;background:#d9e6e9;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,#087f8c,#55c9a5);transition:.3s}.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px}.stage,.panel{background:#ffffffd9;border:1px solid #fff;border-radius:26px;box-shadow:0 22px 60px #193d6524}.stage{min-height:535px;padding:25px;display:flex;flex-direction:column}.status{align-self:flex-start;padding:7px 12px;border-radius:99px;background:#e7f7f3;color:#087568;font-weight:800;font-size:13px}.card{flex:1;display:grid;place-content:center;text-align:center;padding:15px}.word{font:700 var(--word)/1.08 Georgia,serif;overflow-wrap:anywhere}.phonetic{font-size:clamp(18px,2.2vw,27px);color:var(--teal);margin-top:15px}.meaning{font-size:clamp(20px,2.4vw,30px);font-weight:800;margin-top:18px}.sentence{font-size:clamp(25px,2.7vw,32px);line-height:1.72;margin:24px auto 0;max-width:850px;color:#374b63;font-weight:650}.spoken-word{display:inline-block;padding:0 .12em;margin:.05em .015em;border:3px solid transparent;border-radius:.32em;transition:background .12s,border-color .12s,color .12s,transform .12s}.spoken-word.active{color:#075fb9;background:#e3f1ff;border-color:#38a3ff;box-shadow:0 4px 15px #2d91e938;transform:translateY(-2px)}.follow{min-height:46px;text-align:center;color:#d96b37;font-size:20px;font-weight:900}.controls{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}.btn{border:0;border-radius:13px;padding:11px 14px;font:inherit;font-weight:800;cursor:pointer;background:#e8eef3;color:var(--ink)}.primary{color:#fff;background:linear-gradient(135deg,#087f8c,#0d9b91)}.panel{height:max-content;padding:19px}.panel h2{font-size:17px;margin:0 0 14px}.field{margin:13px 0}.field label{display:flex;justify-content:space-between;font-size:13px;font-weight:800;margin-bottom:6px}.field input,.field select,textarea{width:100%;border:1px solid #cbd9df;background:#fff;border-radius:10px;padding:9px;font:inherit}.note{padding:9px;background:#f0f5f6;border-radius:10px;line-height:1.45}.edit{display:none;margin-top:12px}.edit.open{display:block}textarea{min-height:170px;resize:vertical;font:12px/1.5 Consolas,monospace}.wide{width:100%;margin-top:10px}@media(max-width:820px){.layout{grid-template-columns:1fr}.panel{order:-1}.stage{min-height:500px}.sentence{font-size:clamp(22px,6vw,28px)}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><main class="shell"><header class="top"><div><div class="title">Unit 1 · Cultural Heritage 词汇跟读</div><div class="sub">Listen twice · Read the sentence · Repeat aloud</div></div><div class="count"><span id="now">1</span> / <span id="total">1</span></div></header><div class="progress"><i id="bar"></i></div><div class="layout"><section class="stage"><div class="status" id="status">准备开始</div><div class="card"><div class="word" id="word"></div><div class="phonetic" id="phonetic"></div><div class="meaning" id="meaning"></div><div class="sentence" id="sentence"></div></div><div class="follow" id="follow"></div><div class="controls"><button class="btn" id="prev">← 上一个</button><button class="btn primary" id="play">▶ 开始播放</button><button class="btn" id="replay">↻ 重播</button><button class="btn" id="next">下一个 →</button><button class="btn" id="stop">■ 停止</button></div></section><aside class="panel"><h2>课堂播放设置</h2><div class="field"><label>英文字号 <output id="sizeOut">44px</output></label><input id="size" type="range" min="28" max="48" value="44"></div><div class="field"><label>语速</label><select id="rate"><option value=".5">0.5</option><option value=".75" selected>0.75</option><option value="1">1</option><option value="1.25">1.25</option><option value="1.5">1.5</option></select></div><div class="field"><label>额外跟读时间（秒）</label><input id="pause" type="number" min="0" max="10" step="0.5" value="1"></div><div class="field"><label>英语口音</label><select id="accent"><option value="en-GB">英音</option><option value="en-US" selected>美音</option><option value="en-IN">印度英语</option></select></div><div class="note" id="voiceNote">正在读取本机英语语音…</div><button class="btn wide" id="editToggle">✎ 自定义词表</button><div class="edit" id="editor"><div class="hint">可每行只输一个单词；也支持：英文 | 音标 | 中文 | 英文例句</div><textarea id="input"></textarea><button class="btn primary wide" id="apply">自动匹配并应用</button></div></aside></div></main><script>
+const LESSON_ITEMS=[
+{english:"heritage",phonetic:"/ˈherɪtɪdʒ/",chinese:"n. 遗产（国家、社会长期形成）",sentence:"We should protect our cultural heritage."},
+{english:"creatively",phonetic:"/kriˈeɪtɪvli/",chinese:"adv. 创造性地；有创造力地",sentence:"Students solved the problem creatively."},
+{english:"creative",phonetic:"/kriˈeɪtɪv/",chinese:"adj. 创造性的；有创造力的",sentence:"She found a creative solution."},
+{english:"temple",phonetic:"/ˈtempl/",chinese:"n. 庙；寺",sentence:"The ancient temple stands on the hill."},
+{english:"relic",phonetic:"/ˈrelɪk/",chinese:"n. 遗物；遗迹",sentence:"This relic is two thousand years old."},
+{english:"mount",phonetic:"/maʊnt/",chinese:"n. 山峰；vt. 爬上；骑上；vi. 爬",sentence:"We will mount the hill at dawn."},
+{english:"former",phonetic:"/ˈfɔːrmər/",chinese:"adj. 以前的；（两者中）前者的",sentence:"The former school is now a museum."},
+{english:"clue",phonetic:"/kluː/",chinese:"n. 线索；提示",sentence:"This photo provides an important clue."},
+{english:"preserve",phonetic:"/prɪˈzɜːrv/",chinese:"vt. 保存；保护；n. 保护区",sentence:"We must preserve these ancient buildings."},
+{english:"promote",phonetic:"/prəˈmoʊt/",chinese:"vt. 促进；提升；推销；晋级",sentence:"The campaign promotes cultural heritage."},
+{english:"cypress",phonetic:"/ˈsaɪprəs/",chinese:"n. 柏树",sentence:"A tall cypress grows beside the temple."},
+{english:"app",phonetic:"/æp/",chinese:"n. 应用程序；应用软件",sentence:"This app shows the temple in 3D."},
+{english:"application",phonetic:"/ˌæplɪˈkeɪʃn/",chinese:"n. 申请（表）；用途；应用程序",sentence:"Please complete the application online."},
+{english:"take part in",phonetic:"/teɪk pɑːrt ɪn/",chinese:"参与（某事）；参加（某活动）",sentence:"Many students take part in the project."},
+{english:"give way to",phonetic:"/ɡɪv weɪ tuː/",chinese:"让步；屈服",sentence:"Old streets should not give way to towers."},
+{english:"balance",phonetic:"/ˈbæləns/",chinese:"n. 平衡；均匀；vt. 使平衡",sentence:"We need to balance progress and protection."},
+{english:"keep balance",phonetic:"/kiːp ˈbæləns/",chinese:"保持平衡",sentence:"She raised her arms to keep balance."},
+{english:"lead to",phonetic:"/liːd tuː/",chinese:"导致",sentence:"Carelessness can lead to cultural loss."},
+{english:"dam",phonetic:"/dæm/",chinese:"n. 水坝；拦河坝",sentence:"The new dam changed the river."},
+{english:"proposal",phonetic:"/prəˈpoʊzl/",chinese:"n. 提议；建议",sentence:"The committee discussed the proposal today."},
+{english:"make a proposal",phonetic:"/meɪk ə prəˈpoʊzl/",chinese:"提出建议",sentence:"He will make a proposal tomorrow."},
+{english:"protest",phonetic:"n. /ˈproʊtest/; v. /prəˈtest/",chinese:"n. 抗议；vi. & vt.（公开）反对",sentence:"Local people protest against the plan."},
+{english:"likely",phonetic:"/ˈlaɪkli/",chinese:"adj. 可能的；adv. 可能地",sentence:"The old wall is likely to fall."},
+{english:"turn to",phonetic:"/tɜːrn tuː/",chinese:"向……求助",sentence:"We can turn to experts for help."},
+{english:"committee",phonetic:"/kəˈmɪti/",chinese:"n. 委员会",sentence:"The committee approved the new plan."},
+{english:"establish",phonetic:"/ɪˈstæblɪʃ/",chinese:"vt. 建立；创立",sentence:"They plan to establish a protection fund."},
+{english:"limit",phonetic:"/ˈlɪmɪt/",chinese:"n. 限度；限制；vt. 限制；限定",sentence:"We must limit damage to the site."},
+{english:"prevent",phonetic:"/prɪˈvent/",chinese:"vt. 阻止；阻碍；阻挠",sentence:"Strong laws prevent damage to relics."},
+{english:"prevent ... from ...",phonetic:"/prɪˈvent ... frəm .../",chinese:"阻止；不准",sentence:"Guards prevent visitors from touching the relics."},
+{english:"loss",phonetic:"/lɔːs/",chinese:"n. 丧失；损失",sentence:"The fire caused a great cultural loss."},
+{english:"contribution",phonetic:"/ˌkɑːntrɪˈbjuːʃn/",chinese:"n. 捐款；贡献；捐赠",sentence:"Her contribution helped save the temple."},
+{english:"contribute",phonetic:"/kənˈtrɪbjuːt/",chinese:"vi. & vt. 捐献；捐助",sentence:"Everyone can contribute to this project."},
+{english:"department",phonetic:"/dɪˈpɑːrtmənt/",chinese:"n. 部；司；科",sentence:"The department published its final report."},
+{english:"fund",phonetic:"/fʌnd/",chinese:"n. 基金；专款",sentence:"The fund supports local preservation work."},
+{english:"within",phonetic:"/wɪˈðɪn/",chinese:"prep. 在（某段时间、距离）内",sentence:"Please finish the task within a week."},
+{english:"investigate",phonetic:"/ɪnˈvestɪɡeɪt/",chinese:"vi. & vt. 调查；研究",sentence:"Experts will investigate the ancient site."},
+{english:"issue",phonetic:"/ˈɪʃuː/",chinese:"n. 重要议题；vi. 宣布；公布",sentence:"Pollution is a serious issue here."},
+{english:"conduct",phonetic:"n. /ˈkɑːndʌkt/; v. /kənˈdʌkt/",chinese:"n. 行为；举止；vt. 组织；安排",sentence:"Scientists conduct research at the site."},
+{english:"document",phonetic:"n. /ˈdɑːkjumənt/; v. /ˈdɑːkjument/",chinese:"n. 文件；公文；vt. 记录；记载",sentence:"Workers document every ancient stone."},
+{english:"donate",phonetic:"/ˈdoʊneɪt/",chinese:"vt.（尤指向慈善机构）捐赠；赠送",sentence:"Many people donate money each year."},
+{english:"donate ... to ...",phonetic:"/ˈdoʊneɪt ... tuː .../",chinese:"向……捐赠……",sentence:"They donate books to village schools."},
+{english:"disappear",phonetic:"/ˌdɪsəˈpɪr/",chinese:"vi. 消失；灭绝；消亡",sentence:"Old traditions may disappear without protection."},
+{english:"attempt",phonetic:"/əˈtempt/",chinese:"n. & vt. 企图；试图；尝试",sentence:"They attempt to repair the damaged roof."},
+{english:"make sure",phonetic:"/meɪk ʃʊr/",chinese:"确保；设法保证",sentence:"Make sure every window is closed."},
+{english:"worthwhile",phonetic:"/ˌwɜːrθˈwaɪl/",chinese:"adj. 值得做的；值得花时间的",sentence:"Protecting old buildings is worthwhile."},
+{english:"download",phonetic:"/ˈdaʊnloʊd/",chinese:"vt. & n. 下载；下载的数据资料",sentence:"You can download the images here."},
+{english:"republic",phonetic:"/rɪˈpʌblɪk/",chinese:"n. 共和国",sentence:"The republic protects its historic sites."},
+{english:"professional",phonetic:"/prəˈfeʃənl/",chinese:"adj. & n. 专业的（人）；职业的",sentence:"A professional repaired the old painting."},
+{english:"archaeologist",phonetic:"/ˌɑːrkiˈɑːlədʒɪst/",chinese:"n. 考古学家",sentence:"The archaeologist discovered an ancient tomb."},
+{english:"entrance",phonetic:"/ˈentrəns/",chinese:"n. 入口；进入",sentence:"We met at the temple entrance."},
+{english:"pyramid",phonetic:"/ˈpɪrəmɪd/",chinese:"n.（古埃及的）金字塔；棱锥体",sentence:"The pyramid attracts many visitors yearly."},
+{english:"process",phonetic:"/ˈprɑːses/",chinese:"n. 过程；进程；vt. 处理；加工",sentence:"Restoration is a slow process."},
+{english:"overseas",phonetic:"/ˌoʊvərˈsiːz/",chinese:"adj. 海外的；adv. 在海外",sentence:"The exhibition attracted many overseas visitors."},
+{english:"exit",phonetic:"/ˈeksɪt/",chinese:"n. 出口；通道；vi. & vt. 出去",sentence:"Please leave through the nearest exit."},
+{english:"sheet",phonetic:"/ʃiːt/",chinese:"n. 一张（纸）；床单；被单",sentence:"Write your answer on this sheet."},
+{english:"parade",phonetic:"/pəˈreɪd/",chinese:"n. 游行；检阅；vi. 游行庆祝",sentence:"A colorful parade crossed the town."},
+{english:"mirror",phonetic:"/ˈmɪrər/",chinese:"n. 镜子",sentence:"The old mirror has a wooden frame."},
+{english:"roof",phonetic:"/ruːf/",chinese:"n. 顶部；屋顶",sentence:"Workers repaired the temple roof."},
+{english:"chiwen",phonetic:"/ˈtʃiːwən/",chinese:"n. 鸱吻",sentence:"A chiwen decorates the temple roof."},
+{english:"dragon",phonetic:"/ˈdræɡən/",chinese:"n. 龙",sentence:"A stone dragon guards the entrance."},
+{english:"forgive",phonetic:"/fərˈɡɪv/",chinese:"vt. & vi. 原谅；宽恕；对不起",sentence:"Please forgive me for arriving late."},
+{english:"digital",phonetic:"/ˈdɪdʒɪtl/",chinese:"adj. 数码的；数字显示的",sentence:"The museum keeps digital records."},
+{english:"image",phonetic:"/ˈɪmɪdʒ/",chinese:"n. 形象；印象",sentence:"This image shows the ancient temple."},
+{english:"cave",phonetic:"/keɪv/",chinese:"n. 山洞；洞穴",sentence:"Paintings cover the cave walls."},
+{english:"throughout",phonetic:"/θruːˈaʊt/",chinese:"prep. 各处；遍及；自始至终",sentence:"The tradition spread throughout the country."},
+{english:"quality",phonetic:"/ˈkwɑːləti/",chinese:"n. 质量；品质；adj. 优质的",sentence:"The image quality is excellent."},
+{english:"all over the world",phonetic:"/ɔːl ˈoʊvər ðə wɜːrld/",chinese:"在世界各地",sentence:"Tourists come from all over the world."},
+{english:"tradition",phonetic:"/trəˈdɪʃn/",chinese:"n. 传统；传统的信仰或风俗",sentence:"This tradition has lasted for centuries."},
+{english:"further",phonetic:"/ˈfɜːrðər/",chinese:"adv. 更远；进一步",sentence:"We need further research on the site."},
+{english:"historic",phonetic:"/hɪˈstɔːrɪk/",chinese:"adj. 历史著名的；有史时期的",sentence:"They protected the historic building."},
+{english:"opinion",phonetic:"/əˈpɪnjən/",chinese:"n. 意见；想法；看法",sentence:"Please share your opinion with us."},
+{english:"quote",phonetic:"/kwoʊt/",chinese:"vt. 引用",sentence:"Please quote a line from the report."},
+{english:"paraphrase",phonetic:"/ˈpærəfreɪz/",chinese:"v.（用更易理解的文字）解释",sentence:"Please paraphrase the sentence in simple English."},
+{english:"comparison",phonetic:"/kəmˈpærɪsn/",chinese:"n. 比较；相比",sentence:"The comparison reveals clear differences."},
+{english:"contrast",phonetic:"n. /ˈkɑːntræst/; v. /kənˈtræst/",chinese:"n. 对比；对照；vt. 对比；对照",sentence:"The modern tower contrasts with the temple."},
+{english:"identify",phonetic:"/aɪˈdentɪfaɪ/",chinese:"vt. 确认；认出；找到",sentence:"Experts can identify the object."},
+{english:"forever",phonetic:"/fərˈevər/",chinese:"adv. 永远；长久地",sentence:"Cultural treasures cannot last forever."}
+];
+let items=JSON.parse(localStorage.getItem("heritageLessonItemsV1")||"null")||LESSON_ITEMS,index=0,playing=false,paused=false,token=0,voices=[];const $=id=>document.getElementById(id);
+function sentenceView(text){const box=$("sentence");box.replaceChildren();for(const m of String(text||"").matchAll(/\s+|\S+/g)){if(/^\s+$/.test(m[0]))box.append(document.createTextNode(m[0]));else{const span=document.createElement("span");span.className="spoken-word";span.textContent=m[0];span.dataset.start=m.index;span.dataset.end=m.index+m[0].length;box.append(span)}}}
+function clearHighlight(){$("sentence").querySelectorAll(".active").forEach(el=>el.classList.remove("active"))}
+function highlightAt(charIndex){const spans=[...$("sentence").querySelectorAll(".spoken-word")];const hit=spans.find(el=>charIndex>=Number(el.dataset.start)&&charIndex<Number(el.dataset.end))||spans.find(el=>Number(el.dataset.start)>=charIndex);clearHighlight();if(hit)hit.classList.add("active")}
+function render(){const x=items[index]||{english:"暂无内容",phonetic:"",chinese:"请自定义词表",sentence:""};$("word").textContent=x.english;$("phonetic").textContent=x.phonetic;$("meaning").textContent=x.chinese;sentenceView(x.sentence);$("now").textContent=items.length?index+1:0;$("total").textContent=items.length;$("bar").style.width=(items.length?(index+1)/items.length*100:0)+"%"}
+function pickVoice(){const lang=$("accent").value.toLowerCase();return voices.find(v=>v.lang.toLowerCase().replace("_","-").startsWith(lang))||voices.find(v=>v.lang.toLowerCase().startsWith("en"))||null}function loadVoices(){voices=speechSynthesis.getVoices();const v=pickVoice();$("voiceNote").textContent=v?`当前声音：${v.name}（${v.lang}）`:"未发现英语语音，请在系统中安装英语语音包。"}
+const wait=(ms,t)=>new Promise(r=>setTimeout(()=>r(t===token),ms));function speak(text,t,trackWords=false){return new Promise(r=>{if(!text||t!==token)return r(false);const u=new SpeechSynthesisUtterance(text);u.lang=$("accent").value;u.rate=Number($("rate").value);u.voice=pickVoice();if(trackWords){clearHighlight();u.onboundary=e=>{if(t===token&&(e.name==="word"||Number.isFinite(e.charIndex)))highlightAt(e.charIndex)}}u.onend=()=>{if(trackWords)clearHighlight();r(t===token)};u.onerror=()=>{if(trackWords)clearHighlight();r(t===token)};speechSynthesis.speak(u)})}
+async function countdown(sec,t){
+ let remaining=Math.max(0,sec*1000),last=performance.now();
+ while(remaining>0){if(t!==token)return false;const now=performance.now();if(!paused)remaining-=now-last;last=now;$("follow").textContent="请大声跟读";if(!await wait(100,t))return false}
+ return true
+}
+async function run(){
+ if(!items.length)return;
+ if(playing){paused=!paused;paused?speechSynthesis.pause():speechSynthesis.resume();$("play").textContent=paused?"▶ 继续":"❚❚ 暂停";$("status").textContent=paused?"已暂停":"继续播放";return}
+ playing=true;const t=++token;$("play").textContent="❚❚ 暂停";
+ for(;index<items.length&&t===token;index++){
+  render();const x=items[index];$("follow").textContent="";
+  for(let n=1;n<=2;n++){$("status").textContent=`听单词 · 第 ${n} 遍`;if(!await speak(x.english,t)||!await wait(400,t))break}
+  if(t!==token)break;
+  let sentenceSeconds=0;
+  if(x.sentence){const sentenceStart=performance.now();$("status").textContent="听例句 · 彩框跟读";if(!await speak(x.sentence,t,true))break;sentenceSeconds=(performance.now()-sentenceStart)/1000}
+  $("status").textContent="请大声跟读";
+  const enteredExtra=Number($("pause").value),extra=Math.max(0,Number.isFinite(enteredExtra)?enteredExtra:1);
+  if(!await countdown(sentenceSeconds+extra,t))break;
+  if(index<items.length-1)await wait(250,t)
+ }
+ if(t===token){index=Math.max(0,items.length-1);render();playing=false;$("status").textContent="本组朗读完成";$("follow").textContent="完成！";$("play").textContent="▶ 再次播放"}
+}
+function stop(){token++;speechSynthesis.cancel();clearHighlight();playing=paused=false;$("status").textContent="已停止";$("follow").textContent="";$("play").textContent="▶ 开始播放"}function go(n){stop();index=Math.max(0,Math.min(items.length-1,index+n));render()}$("play").onclick=()=>{if(!playing&&$("status").textContent.includes("完成"))index=0;run()};$("stop").onclick=stop;$("prev").onclick=()=>go(-1);$("next").onclick=()=>go(1);$("replay").onclick=()=>{stop();run()};$("size").oninput=e=>{document.documentElement.style.setProperty("--word",e.target.value+"px");$("sizeOut").textContent=e.target.value+"px"};$("accent").onchange=loadVoices;$("editToggle").onclick=()=>$("editor").classList.toggle("open");
+$("apply").onclick=()=>{const lines=$("input").value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);if(!lines.length)return alert("请至少输入一个英文单词或短语。");const bank=new Map([...LESSON_ITEMS,...items].map(x=>[x.english.toLowerCase(),x]));const missing=[];const parsed=lines.map(line=>{if(line.includes("|")){const [english,phonetic="",chinese="",sentence=""]=line.split("|").map(s=>s.trim());return{english,phonetic,chinese,sentence}}const found=bank.get(line.toLowerCase());if(!found)missing.push(line);return found?{...found}:null}).filter(Boolean);if(missing.length)return alert("这些词尚未收录：\n"+missing.join("、")+"\n\n请把它们交给英语词汇朗读技能，自动补齐词性、中文、音标和例句后重新生成网页。");stop();items=parsed;index=0;localStorage.setItem("heritageLessonItemsV1",JSON.stringify(items));render();$("editor").classList.remove("open")};$("input").value=items.map(x=>x.english).join("\n");speechSynthesis.onvoiceschanged=loadVoices;loadVoices();render();
+</script></body></html>
